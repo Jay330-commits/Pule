@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  BEFORE YOU PUBLISH — 3 things to swap in:
+  1. Search "YOUR_AMAZON_TAG" — replace with your real Amazon
+     Influencer/Associates links (each product's "Shop on Amazon" button).
+  2. Search "YOUR_PINTEREST_URL" — replace with your Pinterest profile link.
+  3. Search "Counter Culture" — replace with your own brand/handle name.
+  The emoji tiles are placeholders standing in for real product photos —
+  swap the .icon-tile divs for <img> tags once you have your own photos
+  (use your own photos or ones you have rights to — not Amazon's listing
+  photos, which are copyrighted by the seller/Amazon).
+  ============================================================
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Counter Culture — Home & Kitchen Finds Worth Pinning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #FFF8F0;
+    --paper: #FFFFFF;
+    --ink: #2B2620;
+    --ink-soft: #6b5f52;
+    --tomato: #FF5A36;
+    --tomato-dark: #e0431f;
+    --butter: #FFD166;
+    --sage: #7C9473;
+    --blush: #FFC9B9;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'DM Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  /* ---------- Header ---------- */
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 6vw;
+    position:sticky;
+    top:0;
+    background:rgba(255,248,240,0.9);
+    backdrop-filter:blur(8px);
+    z-index:50;
+    border-bottom:1px solid rgba(43,38,32,0.08);
+  }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-size:1.4rem;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .brand span.dot{
+    width:9px;height:9px;border-radius:50%;background:var(--tomato);display:inline-block;
+  }
+  nav{display:flex;align-items:center;gap:28px;}
+  nav a.navlink{
+    font-size:0.95rem;
+    font-weight:500;
+    text-decoration:none;
+    color:var(--ink);
+    opacity:0.75;
+    transition:opacity .2s;
+  }
+  nav a.navlink:hover{opacity:1;}
+  .pin-btn{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:var(--tomato);
+    color:white;
+    padding:10px 18px;
+    border-radius:999px;
+    text-decoration:none;
+    font-weight:700;
+    font-size:0.9rem;
+    transition:transform .2s, background .2s;
+    white-space:nowrap;
+  }
+  .pin-btn:hover{background:var(--tomato-dark);transform:translateY(-2px);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:40px;
+    align-items:center;
+    padding:70px 6vw 50px;
+    max-width:1280px;
+    margin:0 auto;
+  }
+  .hero .eyebrow{
+    display:inline-block;
+    background:var(--blush);
+    color:var(--tomato-dark);
+    font-weight:700;
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:6px 14px;
+    border-radius:999px;
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 4.2vw, 3.6rem);
+    line-height:1.05;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--tomato);
+  }
+  .hero p.sub{
+    margin-top:20px;
+    font-size:1.1rem;
+    color:var(--ink-soft);
+    max-width:46ch;
+    line-height:1.55;
+  }
+  .hero-ctas{
+    margin-top:30px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn-primary{
+    background:var(--ink);
+    color:var(--cream);
+    padding:14px 26px;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:700;
+    font-size:0.98rem;
+    transition:transform .2s, background .2s;
+  }
+  .btn-primary:hover{background:var(--tomato);transform:translateY(-2px);}
+  .btn-secondary{
+    padding:14px 26px;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:700;
+    font-size:0.98rem;
+    border:2px solid var(--ink);
+    color:var(--ink);
+    transition:all .2s;
+  }
+  .btn-secondary:hover{background:var(--ink);color:var(--cream);}
+
+  /* pinned photo stack visual */
+  .hero-visual{
+    position:relative;
+    height:340px;
+  }
+  .pin-card{
+    position:absolute;
+    width:190px;
+    background:var(--paper);
+    border-radius:14px;
+    box-shadow:0 18px 40px -12px rgba(43,38,32,0.25);
+    padding:14px;
+    text-align:center;
+  }
+  .pin-card .tile{
+    width:100%;
+    aspect-ratio:1;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:2.6rem;
+    margin-bottom:10px;
+  }
+  .pin-card p{margin:0;font-size:0.85rem;font-weight:700;}
+  .pc1{top:0;left:40px;background:var(--butter); transform:rotate(-7deg); z-index:2;}
+  .pc1 .tile{background:#fff3d1;}
+  .pc2{top:60px;left:230px;background:var(--sage); transform:rotate(5deg); z-index:1;}
+  .pc2 .tile{background:#e7ede4;color:white;}
+  .pc3{top:190px;left:110px;background:var(--blush); transform:rotate(-3deg); z-index:3;}
+  .pc3 .tile{background:#fff0ea;}
+
+  /* ---------- Category chips ---------- */
+  .chips-wrap{
+    max-width:1280px;
+    margin:10px auto 10px;
+    padding:0 6vw;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .chip{
+    border:2px solid rgba(43,38,32,0.15);
+    background:transparent;
+    padding:9px 18px;
+    border-radius:999px;
+    font-family:'DM Sans',sans-serif;
+    font-weight:700;
+    font-size:0.88rem;
+    cursor:pointer;
+    color:var(--ink);
+    transition:all .2s;
+  }
+  .chip:hover{border-color:var(--ink);}
+  .chip.active{background:var(--ink);color:var(--cream);border-color:var(--ink);}
+
+  /* ---------- Grid / Board ---------- */
+  .board-section{
+    max-width:1280px;
+    margin:30px auto 0;
+    padding:20px 6vw 80px;
+  }
+  .board-heading{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:26px;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .board-heading h2{font-size:1.8rem;}
+  .board-heading .count{color:var(--ink-soft);font-size:0.95rem;}
+
+  .board{
+    columns:4 260px;
+    column-gap:22px;
+  }
+  @media (max-width:1000px){ .board{columns:3 220px;} }
+  @media (max-width:680px){ .board{columns:2 160px;} .hero{grid-template-columns:1fr;} .hero-visual{display:none;} }
+  @media (max-width:460px){ .board{columns:1;} }
+
+  .card{
+    break-inside:avoid;
+    background:var(--paper);
+    border-radius:16px;
+    margin-bottom:22px;
+    padding:16px;
+    position:relative;
+    box-shadow:0 10px 26px -14px rgba(43,38,32,0.28);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .card:nth-child(3n+1){transform:rotate(-1.2deg);}
+  .card:nth-child(3n+2){transform:rotate(0.8deg);}
+  .card:nth-child(3n){transform:rotate(-0.4deg);}
+  .card:hover{
+    transform:rotate(0deg) translateY(-6px) scale(1.015);
+    box-shadow:0 20px 40px -16px rgba(43,38,32,0.35);
+    z-index:5;
+  }
+  .washi{
+    position:absolute;
+    top:-10px;
+    left:50%;
+    transform:translateX(-50%) rotate(-3deg);
+    width:64px;
+    height:20px;
+    background:repeating-linear-gradient(45deg, var(--butter), var(--butter) 6px, #ffe49c 6px, #ffe49c 12px);
+    opacity:0.9;
+    border-radius:2px;
+    box-shadow:0 2px 4px rgba(0,0,0,0.1);
+  }
+  .icon-tile{
+    width:100%;
+    aspect-ratio:1;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:3.2rem;
+    margin-bottom:14px;
+  }
+  .badge{
+    position:absolute;
+    top:14px;
+    right:14px;
+    background:var(--ink);
+    color:var(--cream);
+    font-size:0.68rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    padding:5px 10px;
+    border-radius:999px;
+  }
+  .card h3{
+    font-size:1.05rem;
+    font-weight:600;
+    margin-bottom:6px;
+    line-height:1.3;
+  }
+  .card p.blurb{
+    font-size:0.88rem;
+    color:var(--ink-soft);
+    line-height:1.45;
+    margin:0 0 14px;
+  }
+  .card .meta{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+  }
+  .card .price{
+    font-weight:700;
+    font-size:0.92rem;
+    color:var(--tomato-dark);
+  }
+  .shop-btn{
+    background:var(--tomato);
+    color:white;
+    text-decoration:none;
+    font-weight:700;
+    font-size:0.82rem;
+    padding:9px 14px;
+    border-radius:9px;
+    transition:background .2s, transform .2s;
+    white-space:nowrap;
+  }
+  .shop-btn:hover{background:var(--tomato-dark);transform:translateY(-2px);}
+
+  /* ---------- Follow / Newsletter ---------- */
+  .follow-section{
+    background:var(--ink);
+    color:var(--cream);
+    padding:70px 6vw;
+    text-align:center;
+  }
+  .follow-section h2{
+    font-size:clamp(1.8rem,3vw,2.6rem);
+    max-width:16ch;
+    margin:0 auto 16px;
+  }
+  .follow-section p{
+    color:#d8cfc2;
+    max-width:48ch;
+    margin:0 auto 30px;
+    line-height:1.55;
+  }
+  .follow-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--tomato);
+    color:white;
+    padding:16px 32px;
+    border-radius:999px;
+    text-decoration:none;
+    font-weight:700;
+    font-size:1rem;
+    transition:transform .2s, background .2s;
+  }
+  .follow-btn:hover{background:#ff7452;transform:translateY(-3px);}
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding:36px 6vw 50px;
+    text-align:center;
+  }
+  footer .social-row{
+    display:flex;
+    justify-content:center;
+    gap:16px;
+    margin-bottom:20px;
+  }
+  footer .social-row a{
+    width:40px;height:40px;
+    border-radius:50%;
+    background:var(--paper);
+    display:flex;align-items:center;justify-content:center;
+    text-decoration:none;
+    font-size:1.1rem;
+    box-shadow:0 4px 12px rgba(43,38,32,0.1);
+    transition:transform .2s;
+  }
+  footer .social-row a:hover{transform:translateY(-3px);}
+  footer .disclosure{
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    max-width:60ch;
+    margin:0 auto 8px;
+    line-height:1.5;
+  }
+  footer .copyright{
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    opacity:0.7;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><span class="dot"></span>Counter Culture</div>
+  <nav>
+    <a class="navlink" href="#board">Shop</a>
+    <a class="navlink" href="#board">Categories</a>
+    <a class="navlink" href="#follow">About</a>
+    <a class="pin-btn" href="YOUR_PINTEREST_URL" target="_blank" rel="noopener">
+      ● Follow on Pinterest
+    </a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="eyebrow">Amazon Home & Kitchen Edit</span>
+    <h1>The stuff on my counter that's <em>actually</em> worth it.</h1>
+    <p class="sub">A running list of the home & kitchen buys my followers keep asking about — tested in my own kitchen, updated weekly, linked straight to Amazon.</p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="#board">See this week's picks</a>
+      <a class="btn-secondary" href="YOUR_PINTEREST_URL" target="_blank" rel="noopener">Pin the board</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="pin-card pc1"><div class="tile">🍳</div><p>Weeknight pan</p></div>
+    <div class="pin-card pc2"><div class="tile">🫙</div><p>Pantry reset</p></div>
+    <div class="pin-card pc3"><div class="tile">☕</div><p>Slow mornings</p></div>
+  </div>
+</section>
+
+<div class="chips-wrap" id="chips">
+  <button class="chip active" data-filter="all">All</button>
+  <button class="chip" data-filter="cookware">Cookware</button>
+  <button class="chip" data-filter="appliances">Small Appliances</button>
+  <button class="chip" data-filter="coffee">Coffee & Tea</button>
+  <button class="chip" data-filter="organization">Organization</button>
+  <button class="chip" data-filter="decor">Décor</button>
+</div>
+
+<section class="board-section" id="board">
+  <div class="board-heading">
+    <h2>Most-bought this week</h2>
+    <span class="count" id="resultCount">10 finds</span>
+  </div>
+
+  <div class="board" id="boardGrid">
+
+    <div class="card" data-cat="cookware">
+      <div class="washi"></div>
+      <div class="badge">Most repinned</div>
+      <div class="icon-tile" style="background:#ffe9df;">🍳</div>
+      <h3>Ceramic Non-Stick Fry Pan Set</h3>
+      <p class="blurb">The pan I reach for every single morning — eggs slide right off, zero scrubbing.</p>
+      <div class="meta"><span class="price">$45–60</span><a class="shop-btn" href="https://www.amazon.com/s?k=ceramic+non+stick+pan+set&tag=YOUR_AMAZON_TAG" target="_blank" rel="noopener sponsored">Shop on Amazon</a></div>
+    </div>
+
+    <div class="card" data-cat="appliances">
+      <div class="washi"></div>
+      <div class="badge">Under $15</div>
+      <div class="icon-tile" style="background:#fff3d1;">🥛</div>
+      <h3>Handheld Milk Frother</h3>
+      <p class="blurb">Café-foam in 15 seconds flat, no machine or plug required.</p>
+      <div class="meta"><span class="price">$10–15</span><a class="shop-btn" href="https://www.amazon.com/s?k=handheld+milk+frother&tag=YOUR_AMAZON_TAG" target="_blank" rel="noopener sponsored">Shop on Amazon</a></div>
+    </div>
+
+    <div class="card" data-cat="organization">
+      <div class="washi"></div>
+      <div class="badge">Restocked 3x</div>
+      <div class="icon-tile" style="background:#e7ede4;">🫙</div>
+      <h3>Stackable Glass Storage Jars</h3>
+      <p class="blurb">Turned my pantry into something I actually enjoy opening.</p>
+      <div class="meta"><span class="price">$28–35</span><a class="shop-btn" href="https://www.amazon.com/s?k=stackable+glass+pantry+jars&tag=YOUR_AMAZON_TAG" target="_blank" rel="noopener sponsored">Shop on Amazon</a></div>
+    </div>
+
+    <div class="card" data-cat="appliances">
+      <div class="washi"></div>
+      <div class="badge">Most bought</div>
+      <div class="icon-tile" style="background:#fde2d2;">🍟</div>
+      <h3>Compact Digital Air Fryer</h3>
+      <p class="blurb">Small footprint, big payoff — fits a tiny counter without hogging it.</p>
+      <div class="meta"><span class="price">$70–90</span><a class="shop-btn" href="https://www.amazon.com/s?k=compact+digital+air+fryer&tag=YOUR_AMAZON_TAG" target="_blank" rel="noopener sponsored">Shop on Amazon</a></div>
+    </div>
+
+    <div class="card" data-cat="cookware">
+      <div class="washi"></div>
+      <div class="badge">Trending</div>
+      <div class="icon-tile" style="background:#f1efe9;">🔪</div>
+      <h3>Marble-Look Cutting Board Set</h3>
+      <p class="blurb">Pretty enough to double as a serving board when people come over.</p>
+      <div class="meta"><span class="price">$20–30</span><a class="shop-btn" href="https://www.amazon.com/s?k=marble+cutting+board+set&tag=YOUR_AMAZON_TAG" target="_blank" rel="noopener sponsored">Shop on Amazon</a></div>
+    </div>
+
+    <div class="card" data-cat="decor">
+      <div class="washi"></div>
+      <div class="badge">Under $25</div>
+      <div class="icon-tile" style="background:#e4f0e8;">🥤</div>
+      <h3>Insulated Tumbler Set (2-Pack)</h3>
+      <p class="blurb">Keeps coffee hot till noon and water ice-cold till dinner.</p>
+      <div class="meta"><span class="price">$22–25</span><a class="shop-btn" href="https://www.amazon.com/s?k=insulated+tumbler+set&tag=YOUR_AMAZON_TAG" target="_blank" rel="noopener sponsored">Shop on Amazon</a></div>
+    </div>
+
+    <div class="card" data-cat="decor">
+      <div class="washi"></div>
+      <div class="badge">New find</div>
+      <div class="icon-tile" style="background:#fff3d1;">💡</div>
+      <h3>Under-Cabinet LED Strip Lights</h3>
+      <p class="blurb">The upgrade nobody notices — until it's missing.</p>
+      <div class="meta"><span class="price">$18–24</span><a class="shop-btn" href="https://www.amazon.com/s?k=under+cabinet+led+lights&tag=YOUR_AMAZON_TAG" target="_blank" rel="noopener sponsored">Shop on Amazon</a></div>
+    </div>
+
+    <div class="card" data-cat="organization">
+      <div class="washi"></div>
+      <div class="badge">Most repinned</div>
+      <div class="icon-tile" style="background:#ffe9df;">🧺</div>
+      <h3>Expandable Under-Sink Organizer</h3>
+      <p class="blurb">Finally, a cabinet I'm not embarrassed to open in front of guests.</p>
+      <div class="meta"><span class="price">$30–40</span><a class="shop-btn" href="https://www.amazon.com/s?k=expandable+under+sink+organizer&tag=YOUR_AMAZON_TAG" target="_blank" rel="noopener sponsored">Shop on Amazon</a></div>
+    </div>
+
+    <div class="card" data-cat="coffee">
+      <div class="washi"></div>
+      <div class="badge">Restocked 2x</div>
+      <div class="icon-tile" style="background:#f1efe9;">☕</div>
+      <h3>Electric Gooseneck Kettle</h3>
+      <p class="blurb">The pour-over upgrade that actually looks good left out on the counter.</p>
+      <div class="meta"><span class="price">$45–55</span><a class="shop-btn" href="https://www.amazon.com/s?k=electric+gooseneck+kettle&tag=YOUR_AMAZON_TAG" target="_blank" rel="noopener sponsored">Shop on Amazon</a></div>
+    </div>
+
+    <div class="card" data-cat="organization">
+      <div class="washi"></div>
+      <div class="badge">Under $30</div>
+      <div class="icon-tile" style="background:#fde2d2;">🧂</div>
+      <h3>Magnetic Spice Jar Set</h3>
+      <p class="blurb">Stuck it right on the fridge — never lose the cumin in the back of a cabinet again.</p>
+      <div class="meta"><span class="price">$25–30</span><a class="shop-btn" href="https://www.amazon.com/s?k=magnetic+spice+jar+set&tag=YOUR_AMAZON_TAG" target="_blank" rel="noopener sponsored">Shop on Amazon</a></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="follow-section" id="follow">
+  <h2>New finds land on Pinterest first.</h2>
+  <p>I pin everything here before it ever makes it to a list — restocks, price drops, and the stuff that didn't make the cut.</p>
+  <a class="follow-btn" href="YOUR_PINTEREST_URL" target="_blank" rel="noopener">● Follow the board</a>
+</section>
+
+<footer>
+  <div class="social-row">
+    <a href="YOUR_PINTEREST_URL" target="_blank" rel="noopener" aria-label="Pinterest">📌</a>
+    <a href="#" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
+    <a href="#" target="_blank" rel="noopener" aria-label="TikTok">🎵</a>
+  </div>
+  <p class="disclosure">As an Amazon Associate / Amazon Influencer, I earn from qualifying purchases made through links on this page, at no extra cost to you. Prices and availability shown are placeholders — always confirm current price on Amazon before buying.</p>
+  <p class="copyright">© 2026 Counter Culture. Made for Pinterest, built for the kitchen.</p>
+</footer>
+
+<script>
+  const chips = document.querySelectorAll('.chip');
+  const cards = document.querySelectorAll('.card');
+  const countEl = document.getElementById('resultCount');
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      const filter = chip.dataset.filter;
+      let visible = 0;
+      cards.forEach(card => {
+        const show = filter === 'all' || card.dataset.cat === filter;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      countEl.textContent = visible + (visible === 1 ? ' find' : ' finds');
+    });
+  });
+</script>
+
+</body>
+</html>
